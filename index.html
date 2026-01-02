@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wordly - Interactive Dictionary</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Wordly</h1>
+            <p class="subtitle">Discover the meaning of words</p>
+        </header>
+
+        <main>
+            <!-- Search Section -->
+            <section class="search-section">
+                <form id="search-form">
+                    <div class="input-group">
+                        <input type="text" id="search-input" placeholder="Enter a word (e.g., 'sanity')..." aria-label="Search for a word" autocomplete="off">
+                        <button type="submit" id="search-btn" aria-label="Search">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Loader (Hidden by default) -->
+            <div id="loader" class="loader hidden"></div>
+
+            <!-- Error Message (Hidden by default) -->
+            <div id="error-message" class="error-message hidden" role="alert"></div>
+
+            <!-- Results Section -->
+            <section id="result-container" class="result-container hidden">
+                <!-- Word Header -->
+                <div class="word-header">
+                    <div class="word-info">
+                        <h2 id="word-title" class="word-title">Word</h2>
+                        <p id="phonetic-text" class="phonetic"></p>
+                    </div>
+                    <button id="audio-btn" class="audio-btn" aria-label="Play pronunciation">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                    </button>
+                </div>
+
+                <hr class="divider">
+
+                <!-- Definitions Loop -->
+                <div id="definitions-list" class="definitions-list">
+                    <!-- Dynamic Content Will Be Inserted Here -->
+                </div>
+
+                <!-- Synonyms Section -->
+                <div id="synonyms-container" class="synonyms-container hidden">
+                    <h3>Synonyms</h3>
+                    <div id="synonyms-list" class="synonyms-list">
+                        <!-- Dynamic Tags -->
+                    </div>
+                </div>
+
+                <!-- Source Footer -->
+                <div class="source-section">
+                    <p>Source: <a href="#" id="source-url" target="_blank">Free Dictionary API</a></p>
+                </div>
+
+                <!-- Save Action -->
+                <button id="save-word-btn" class="save-btn">Save Word</button>
+            </section>
+
+            <!-- Saved Words Section -->
+            <section class="saved-words-section">
+                <h3>Saved Words</h3>
+                <div id="saved-words-list" class="saved-words-list">
+                    <p class="empty-history">No words saved yet.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2023 Wordly. Designed for Learners.</p>
+        </footer>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
